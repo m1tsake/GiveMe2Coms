@@ -1,0 +1,66 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="GiveMe2Coms  ·  虚拟串口" Width="780" Height="492" MinWidth="695" MinHeight="410" WindowStartupLocation="CenterScreen" Background="#F6F6F3" Foreground="#242825" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#FFFFFF"/><Setter Property="Foreground" Value="#353A36"/>
+   <Setter Property="BorderBrush" Value="#DBDEDA"/><Setter Property="Height" Value="36"/>
+   <Setter Property="Padding" Value="15,0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="frame" CornerRadius="7" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#B76237"/><Setter TargetName="frame" Property="Opacity" Value=".83"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="frame" Property="Opacity" Value=".65"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="frame" Property="Opacity" Value=".48"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#B84720"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#B84720"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <Grid Name="Main">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid Margin="30,24,30,0">
+    <StackPanel Orientation="Horizontal">
+     <Border Background="#B84720" CornerRadius="9" Width="36" Height="36">
+      <Path Stroke="White" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" HorizontalAlignment="Center" Data="M 1,5 H 20 L 15,0 M 20,14 H 1 L 6,19"/>
+     </Border>
+     <TextBlock Margin="11,0,0,0" VerticalAlignment="Center" FontSize="22" FontWeight="Bold" FontFamily="Segoe UI">GiveMe2Coms</TextBlock>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Ellipse Name="Dot" Width="8" Height="8" Fill="#34835E"/>
+     <TextBlock Name="Driver" Margin="8,0,0,0" Foreground="#525B54" FontSize="13"/>
+    </StackPanel>
+   </Grid>
+   <Grid Grid.Row="1" Margin="30,30,30,16">
+    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+     <TextBlock FontSize="22" FontWeight="SemiBold">虚拟串口对</TextBlock>
+     <TextBlock Name="Count" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="16" Foreground="#737A73"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Name="Refresh" ToolTip="重新读取系统端口" Margin="0,0,10,0"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,7,0" Text="&#xE72C;"/><TextBlock>刷新</TextBlock></StackPanel></Button>
+     <Button Name="Add" Style="{StaticResource Primary}"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,7,0" Text="&#xE710;"/><TextBlock>新建串口对</TextBlock></StackPanel></Button>
+    </StackPanel>
+   </Grid>
+   <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"><StackPanel Name="Cards" Margin="30,0"/></ScrollViewer>
+   <Border Grid.Row="3" BorderBrush="#E4E6E1" BorderThickness="0,1,0,0" Background="#FBFBF9" Padding="30,15">
+    <TextBlock Name="Status" Foreground="#576059" FontSize="13" TextWrapping="Wrap"/>
+   </Border>
+  </Grid>
+  <Grid Name="Overlay" Background="#550E1612" Visibility="Collapsed">
+   <Border Background="White" CornerRadius="13" Padding="27" Width="427" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <StackPanel>
+     <TextBlock Name="Question" FontSize="19" FontWeight="SemiBold"/>
+     <TextBlock Name="Detail" TextWrapping="Wrap" Margin="0,12,0,14" LineHeight="23" Foreground="#525953"/>
+     <CheckBox Name="Simulation" Content="模拟波特率（推荐）" VerticalContentAlignment="Center" Margin="0,2,0,5"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Name="Cancel" Margin="0,0,10,0" Content="取消"/>
+      <Button Name="Confirm" Style="{StaticResource Primary}"/>
+     </StackPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>
